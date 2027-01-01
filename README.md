@@ -1,74 +1,90 @@
-# Flowfeather — inteqrasiya olunmuş workspace
+# Flowfeather
 
-Bu, bütün modulların (Tracker, Aggregator, Focus Engine, Backend, Dashboard) BİR yerə
-yığıldığı versiyadır. Tək bir `shared_types` var, hamısı ona işarə edir.
+Flowfeather is a desktop focus and activity tracker. It records how long you spend in each app, shows it on a colorful dashboard, and calls you back with the sound of a corella flock when you leave your seat.
 
-## Qovluq strukturu
+## Features
+
+- **Activity tracking (Windows):** reads the active window and idle time, and stores events in a local SQLite database.
+- **Dashboard:** active time per app for today or for a custom date range.
+- **Focus guard:** uses the camera to detect your face. If you are not visible for 3 minutes (also 5 or 10), an alarm plays until you return.
+- **Mobile web version:** the Focus guard on your phone, using the front camera.
+- **Study Mode (early stage):** the Focus Engine decides when a listed app should be blocked and emits an event. There is no blocking overlay or settings screen yet.
+
+Face detection runs on your device. Camera video is not saved or uploaded.
+
+## Tech stack
+
+Rust, Tauri 2, SQLite, React, TypeScript, Vite, Tailwind CSS and face-api.
+
+## Project structure
 
 ```
-flowfeather-app/
-  Cargo.toml              <- workspace kökü
-  shared_types/            <- ActivityEvent, FocusSignal, BlockDecision (TEK nüsxə)
-  activity_tracker/
-  event_aggregator/        <- flush-timer düzəlişi tətbiq olunub
-  focus_engine/
-  backend_api/
-  app/
-    src-tauri/              <- Tauri qabığı, main.rs (bütün modulları işə salır)
-    flowfeather/            <- Dashboard (React/Vite), .env-də VITE_USE_MOCK=false
+shared_types/        Types shared by the Rust modules
+activity_tracker/    Active window and idle detection
+event_aggregator/    Batches events and writes them to SQLite
+focus_engine/        Study Mode rules
+backend_api/         Local HTTP API for the dashboard
+app/src-tauri/       Desktop shell that starts all modules
+app/flowfeather/     React dashboard and Focus guard
 ```
 
-## RustRover-də açmaq
+## Requirements
 
-1. RustRover-i aç → **Open** → `flowfeather-app` qovluğunu seç (içindəki alt-qovluğu yox,
-   `Cargo.toml` olan əsas qovluğu).
-2. RustRover workspace-i tanıyıb bütün 6 member-i sol paneldə göstərəcək.
-3. Tauri CLI lazımdır, bir dəfə terminalda:
-   ```
-   cargo install tauri-cli --version "^2"
-   ```
+- Windows 10 or 11 for activity tracking
+- [Node.js](https://nodejs.org) 20.19+ or 22.12+
+- [Rust](https://rustup.rs) (stable) and the [Tauri prerequisites](https://v2.tauri.app/start/prerequisites/)
+- A webcam for the Focus guard
 
-## İlk dəfə işə salmaq
+## Run the desktop app
 
-Terminalda (RustRover-in aşağı paneli və ya PowerShell) **iki addım**:
+Create `app/flowfeather/.env` with this line:
+
+```
+VITE_USE_MOCK=false
+```
+
+Start the dashboard in the first terminal:
 
 ```powershell
 cd app/flowfeather
 npm install
-cd ../..
+npm run dev
+```
+
+Start the desktop app in a second terminal, from the project root:
+
+```powershell
+cargo install tauri-cli --version "^2"   # first time only
 cargo tauri dev
 ```
 
-`cargo tauri dev` avtomatik olaraq Vite dev server-i başladır (port 5173) və
-Tauri pəncərəsini açır. Pəncərə açılanda arxada Backend, Focus Engine, Aggregator
-və Tracker də işə düşür (sıra `app/src-tauri/src/main.rs`-də yazılıb).
+The first build can take several minutes. The database is created at `%APPDATA%\Flowfeather\flowfeather.db`.
 
-İlk dəfə `cargo tauri dev` neçə dəqiqə çəkə bilər (hər şey compile olunur).
+To preview the dashboard without the Rust backend, set `VITE_USE_MOCK=true` and run only `npm run dev`.
 
-## Yoxlama addımları
+## Use the Focus guard
 
-1. Pəncərə açılandan sonra 1 dəqiqə gözlə, fərqli proqramlar aç/bağla (Chrome, Notepad və s.)
-2. Dashboard-da "Bu gün" səhifəsi 30 saniyədən bir yenilənir, orada həmin proqramları görməlisən.
-3. `%APPDATA%\Flowfeather\flowfeather.db` faylı yaranmalıdır (SQLite, WAL rejimində —
-   yanında `-wal` və `-shm` faylları da olacaq, bu normaldır).
+1. Click **Start camera** and allow camera access.
+2. Choose how long you may be away. Use **15 seconds (test)** to try it.
+3. Click **Test sound** to hear the alarm.
 
-## Study Mode-u sınamaq (əllə, UI hələ yoxdur)
+The built-in alarm is a synthesized imitation. To use a real recording that you have the right to use, save it as `app/flowfeather/public/sounds/corella.mp3`.
 
-MVP v0-da Pet UI yoxdur, ona görə Study Mode-u DB-dən əllə aktivləşdirmək olar.
-Tətbiqi bağla, sonra məs. [DB Browser for SQLite] ilə `flowfeather.db`-ni aç və:
+## Run on a phone
 
-```sql
-UPDATE study_mode_config
-SET is_active = 1, blocked_processes = '["chrome.exe"]'
-WHERE id = 1;
+Connect the computer and phone to the same Wi-Fi network, then run:
+
+```powershell
+cd app/flowfeather
+npm install
+npm run dev:mobile
 ```
 
-Tətbiqi yenidən aç, chrome.exe-ni aktiv et — konsolda (RustRover-in Run panelində)
-`block-decision` event-inin emit olunduğunu görməlisən (tracing log sətri kimi).
+Open the **Network** address (`https://...:5173`) on your phone. The certificate is self-signed, so the browser shows a warning; continue only for your own computer's address. Allow camera access. You can then add the page to your home screen.
 
-## Qalan iş
+## Limitations
 
-- Build-i bitirəndə (`cargo tauri build`) ikona faylları lazımdır:
-  `app/src-tauri/icons/` altında. `cargo tauri icon <şəkil.png>` əmri ilə
-  avtomatik yaradıla bilər — Corella-nın bir şəklini ver, qalanını özü düzəldəcək.
-- Pet UI, kamera, LLM — hamısı sonrakı mərhələdir, bu zipdə yoxdur.
+- The Focus guard only checks whether a face is visible. It cannot tell whether you are paying attention.
+- Low light or turning your head away can trigger a false alarm.
+- The camera and alarm may pause when the window is minimized, the phone is locked or you switch apps.
+- The mobile version does not track app usage and needs the computer's dev server running.
