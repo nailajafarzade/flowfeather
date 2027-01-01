@@ -1,0 +1,31 @@
+{
+  "name": "flowfeather-dashboard",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "dev:mobile": "node -e \"process.env.MOBILE=1;import('vite').then(v=>v.createServer({server:{host:true}})).then(s=>s.listen()).then(s=>s.printUrls())\""
+  },
+  "dependencies": {
+    "@fontsource/ibm-plex-mono": "^5.2.5",
+    "@fontsource/newsreader": "^5.2.5",
+    "@fontsource/outfit": "^5.2.5",
+    "@vladmandic/face-api": "^1.7.15",
+    "lucide-react": "^0.510.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "react-router-dom": "^7.9.4"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.11",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-basic-ssl": "^2.1.0",
+    "@vitejs/plugin-react": "^5.0.0",
+    "tailwindcss": "^4.1.11",
+    "typescript": "^5.7.0",
+    "vite": "^7.1.0"
+  }
+}

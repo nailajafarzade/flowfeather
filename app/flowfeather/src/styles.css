@@ -1,0 +1,118 @@
+@import "tailwindcss";
+@import "@fontsource/outfit/latin-400.css";
+@import "@fontsource/outfit/latin-500.css";
+@import "@fontsource/outfit/latin-600.css";
+
+:root {
+  color-scheme: light;
+  --ff-canvas: #f3f1ff;
+  --ff-panel: #ffffff;
+  --ff-ink: #1d1650;
+  --ff-muted: #544e80;
+  --ff-faint: #6d6798;
+  --ff-line: color-mix(in oklab, var(--ff-ink) 12%, transparent);
+  --ff-accent: #5b34f2;
+  --ff-accent-ink: #ffffff;
+  --ff-danger: #8c3a32;
+  --ff-danger-soft: #f6ebe8;
+  --ff-track: color-mix(in oklab, var(--ff-ink) 8%, transparent);
+  --ff-fill: #5b34f2;
+  --ff-stat: clamp(2.5rem, 1.5rem + 3.2vw, 4.25rem);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --ff-canvas: #141033;
+    --ff-panel: #201a4a;
+    --ff-ink: #f4f2ff;
+    --ff-muted: #c2bcee;
+    --ff-faint: #9d96cf;
+    --ff-line: color-mix(in oklab, var(--ff-ink) 14%, transparent);
+    --ff-accent: #a48cff;
+    --ff-accent-ink: #17103f;
+    --ff-danger: #f0b4ac;
+    --ff-danger-soft: #2c1d1a;
+    --ff-track: color-mix(in oklab, var(--ff-ink) 10%, transparent);
+    --ff-fill: #a48cff;
+  }
+}
+
+@theme inline {
+  --font-sans: "Outfit", "Avenir Next", "Segoe UI", sans-serif;
+  --font-display: "Outfit", "Avenir Next", "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, Menlo, Consolas, monospace;
+  --color-canvas: var(--ff-canvas);
+  --color-panel: var(--ff-panel);
+  --color-ink: var(--ff-ink);
+  --color-muted: var(--ff-muted);
+  --color-faint: var(--ff-faint);
+  --color-line: var(--ff-line);
+  --color-accent: var(--ff-accent);
+  --color-accent-ink: var(--ff-accent-ink);
+  --color-danger: var(--ff-danger);
+  --color-danger-soft: var(--ff-danger-soft);
+  --color-track: var(--ff-track);
+  --color-fill: var(--ff-fill);
+  --text-stat: var(--ff-stat);
+  --radius-lg: 0.5rem;
+  --radius-3xl: 1.5rem;
+}
+
+@layer base {
+  html {
+    background: var(--ff-canvas);
+    color: var(--ff-ink);
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: var(--font-sans);
+    background: var(--ff-canvas);
+    color: var(--ff-ink);
+    line-height: 1.5;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  button {
+    transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1), background-color 150ms ease;
+  }
+
+  button:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ff-ink);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    button,
+    .animate-pulse {
+      animation: none;
+      transition: none;
+    }
+  }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.hero {
+  background: linear-gradient(120deg, #4a22d4, #8b2fd6 55%, #c22a70);
+}

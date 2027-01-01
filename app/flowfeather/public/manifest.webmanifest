@@ -1,0 +1,9 @@
+{
+  "name": "Flowfeather",
+  "short_name": "Flowfeather",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f3f1ff",
+  "theme_color": "#5b34f2",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

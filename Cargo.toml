@@ -1,0 +1,10 @@
+[workspace]
+resolver = "2"
+members = [
+    "shared_types",
+    "activity_tracker",
+    "event_aggregator",
+    "focus_engine",
+    "backend_api",
+    "app/src-tauri",
+]
