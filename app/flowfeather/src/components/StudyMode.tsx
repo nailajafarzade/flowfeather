@@ -19,6 +19,11 @@ const APPS: Record<string, string> = {
 };
 const BROWSERS = ["brave", "chrome", "msedge", "firefox", "opera"];
 
+// Never minimized, so there is always a way back to Flowfeather or out of it.
+const SAFE = ["flowfeather", "explorer", "taskmgr", "searchhost", "startmenuexperiencehost", "shellexperiencehost", "lockapp"];
+
+const processId = (path: string) => path.split(/[\\/]/).pop()!.toLowerCase().replace(/\.exe$/, "");
+
 type Item = { key: string; name: string };
 
 // A known site is allowed as a whole, a desktop program by its process, any other tab by its title.
@@ -38,6 +43,7 @@ export function StudyMode() {
   const [allowed, setAllowed] = useState<Item[]>([]);
   const [countdown, setCountdown] = useState(0);
   const [active, setActive] = useState(false);
+  const [strict, setStrict] = useState(false);
   const [away, setAway] = useState(false);
 
   // Counts down while the user switches to the tab, then saves its title.
@@ -60,6 +66,7 @@ export function StudyMode() {
     if (!active) return;
     let cancelled = false;
     let awaySince = 0;
+    let blockedSince = 0;
 
     async function check() {
       const current = await invoke<ActiveWindow>("active_window");
@@ -71,6 +78,15 @@ export function StudyMode() {
       if (alarm) startFlock("study");
       else stopFlock("study");
       setAway(alarm);
+
+      // A browser gets a few seconds so the user can switch back to an allowed tab.
+      const id = processId(process);
+      blockedSince = ok || SAFE.includes(id) ? 0 : blockedSince || Date.now();
+      const delay = BROWSERS.includes(id) ? GRACE_MS : 0;
+      if (strict && blockedSince && Date.now() - blockedSince >= delay) {
+        await invoke("minimize_window", { title });
+        blockedSince = 0;
+      }
     }
 
     // A worker timer keeps running while the window is in the background.
@@ -85,7 +101,7 @@ export function StudyMode() {
       stopFlock("study");
       setAway(false);
     };
-  }, [active, allowed]);
+  }, [active, allowed, strict]);
 
   if (!isTauri()) return null;
 
@@ -115,7 +131,12 @@ export function StudyMode() {
           </li>
         ))}
       </ul>
-      <div className="flex flex-wrap gap-3">
+      <label className="mb-3 flex min-h-11 items-center gap-3 text-sm text-ink">
+        <input type="checkbox" className="size-5 accent-accent" checked={strict} disabled={active}
+          onChange={(event) => setStrict(event.target.checked)} />
+        Strict mode: minimize everything else
+      </label>
+      <div className="flex flex-wrap items-center gap-3">
         <button type="button" aria-label="Add tab" title="Add tab"
           className="grid size-11 place-items-center rounded-full border border-line text-ink disabled:opacity-50"
           disabled={active || countdown > 0 || allowed.length >= MAX_TABS} onClick={() => setCountdown(5)}>

@@ -144,3 +144,18 @@ pub fn get_active_window() -> Option<ActiveWindow> {
 pub fn get_idle_duration_ms() -> Option<u64> {
     None
 }
+
+/// Öndəki pəncərəni kiçildir (yalnız Windows).
+pub fn minimize_foreground() {
+    #[cfg(windows)]
+    {
+        use windows::Win32::UI::WindowsAndMessaging::{GetForegroundWindow, ShowWindow, SW_MINIMIZE};
+        // SAFETY: null HWND yoxlanılır; ShowWindow yalnız pəncərəni kiçildir.
+        unsafe {
+            let hwnd = GetForegroundWindow();
+            if !hwnd.is_invalid() {
+                let _ = ShowWindow(hwnd, SW_MINIMIZE);
+            }
+        }
+    }
+}

@@ -17,11 +17,16 @@ fn active_window() -> Option<(String, String)> {
     activity_tracker::active_window()
 }
 
+#[tauri::command]
+fn minimize_window(title: String) {
+    activity_tracker::minimize_window(&title);
+}
+
 fn main() {
     tracing_subscriber::fmt::init();
 
     tauri::Builder::default()
-        .invoke_handler(tauri::generate_handler![active_window])
+        .invoke_handler(tauri::generate_handler![active_window, minimize_window])
         .setup(|app| {
             let app_handle = app.handle().clone();
 
