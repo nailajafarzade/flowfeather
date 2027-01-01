@@ -123,7 +123,7 @@ export function FocusGuard() {
     window.setTimeout(stopFlock, 3000);
   }
 
-  const button = "inline-flex h-11 items-center gap-2 rounded-full px-5 text-sm font-semibold";
+  const button = "inline-flex h-12 items-center justify-center gap-2 rounded-full px-5 max-sm:w-full text-sm font-semibold";
 
   return (
     <section
@@ -135,7 +135,7 @@ export function FocusGuard() {
           muted
           playsInline
           aria-label="Camera preview"
-          className={active ? "h-24 w-32 rounded-2xl bg-track object-cover" : "hidden"}
+          className={active ? "aspect-[4/3] w-full rounded-2xl bg-track object-cover sm:h-24 sm:w-32" : "hidden"}
         />
         <div className="min-w-48 flex-1">
           <h2 className="text-lg font-semibold text-ink">Focus guard</h2>
@@ -144,7 +144,7 @@ export function FocusGuard() {
           </p>
           <p className="text-sm text-faint">Video stays on this device.</p>
         </div>
-        <label className="flex items-center gap-2 text-sm text-ink">
+        <label className="flex items-center gap-2 text-sm text-ink max-sm:w-full max-sm:justify-between">
           Alarm after
           <select
             value={minutes}

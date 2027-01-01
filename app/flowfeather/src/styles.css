@@ -20,22 +20,20 @@
   --ff-stat: clamp(2.5rem, 1.5rem + 3.2vw, 4.25rem);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    color-scheme: dark;
-    --ff-canvas: #141033;
-    --ff-panel: #201a4a;
-    --ff-ink: #f4f2ff;
-    --ff-muted: #c2bcee;
-    --ff-faint: #9d96cf;
-    --ff-line: color-mix(in oklab, var(--ff-ink) 14%, transparent);
-    --ff-accent: #a48cff;
-    --ff-accent-ink: #17103f;
-    --ff-danger: #f0b4ac;
-    --ff-danger-soft: #2c1d1a;
-    --ff-track: color-mix(in oklab, var(--ff-ink) 10%, transparent);
-    --ff-fill: #a48cff;
-  }
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ff-canvas: #141033;
+  --ff-panel: #201a4a;
+  --ff-ink: #f4f2ff;
+  --ff-muted: #c2bcee;
+  --ff-faint: #9d96cf;
+  --ff-line: color-mix(in oklab, var(--ff-ink) 14%, transparent);
+  --ff-accent: #a48cff;
+  --ff-accent-ink: #17103f;
+  --ff-danger: #f0b4ac;
+  --ff-danger-soft: #2c1d1a;
+  --ff-track: color-mix(in oklab, var(--ff-ink) 10%, transparent);
+  --ff-fill: #a48cff;
 }
 
 @theme inline {
