@@ -13,6 +13,11 @@ use tracing::{info, warn};
 
 use crate::logic::{next_event, Snapshot, State};
 
+/// Hazırda öndə olan pəncərə: (proses adı, başlıq).
+pub fn active_window() -> Option<(String, String)> {
+    platform::get_active_window().map(|w| (w.process_name, w.window_title))
+}
+
 /// Poll intervalı (millisaniyə).
 pub const POLL_INTERVAL_MS: u64 = 1000;
 /// Bu müddətdən çox hərəkətsiz qalan istifadəçi idle sayılır (millisaniyə).

@@ -119,8 +119,8 @@ export function FocusGuard() {
 
   function testSound() {
     unlockAudio();
-    startFlock();
-    window.setTimeout(stopFlock, 3000);
+    startFlock("test");
+    window.setTimeout(() => stopFlock("test"), 3000);
   }
 
   const button = "inline-flex h-12 items-center justify-center gap-2 rounded-full px-5 max-sm:w-full text-sm font-semibold";

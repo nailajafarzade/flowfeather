@@ -12,10 +12,16 @@ fn db_path() -> std::path::PathBuf {
     dir
 }
 
+#[tauri::command]
+fn active_window() -> Option<(String, String)> {
+    activity_tracker::active_window()
+}
+
 fn main() {
     tracing_subscriber::fmt::init();
 
     tauri::Builder::default()
+        .invoke_handler(tauri::generate_handler![active_window])
         .setup(|app| {
             let app_handle = app.handle().clone();
 
