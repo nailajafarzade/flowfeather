@@ -8,7 +8,9 @@ Flowfeather is a desktop focus and activity tracker. It records how long you spe
 - **Dashboard:** active time per app for today or for a custom date range.
 - **Focus guard:** uses the camera to detect your face. If you are not visible for 3 minutes (also 5 or 10), an alarm plays until you return.
 - **Mobile web version:** the Focus guard on your phone, using the front camera.
-- **Study Mode (early stage):** the Focus Engine decides when a listed app should be blocked and emits an event. There is no blocking overlay or settings screen yet.
+- **Study mode (Windows desktop app):** choose up to 2 allowed tabs or programs. If you stay elsewhere for more than 5 seconds, the corella alarm plays.
+- **Strict mode:** minimizes other programs immediately, and a browser after 5 seconds on a tab that is not allowed.
+- **Themes:** light, dark or system.
 
 Face detection runs on your device. Camera video is not saved or uploaded.
 
@@ -70,6 +72,29 @@ To preview the dashboard without the Rust backend, set `VITE_USE_MOCK=true` and 
 
 The built-in alarm is a synthesized imitation. To use a real recording that you have the right to use, save it as `app/flowfeather/public/sounds/corella.mp3`.
 
+## Use Study mode
+
+1. Click **+**, then switch to the tab or program within 5 seconds.
+2. Add a second one if you need it.
+3. Tick **Strict mode** if other windows should be minimized.
+4. Click **Start studying**.
+
+Known sites such as YouTube or GitHub are allowed as a whole. Other tabs are matched by their title.
+
+## Build the Windows installer
+
+From the project root:
+
+```powershell
+cd app/flowfeather
+npm install
+npm run build
+cd ../..
+cargo tauri build
+```
+
+The installer is created in `target\release\bundle\nsis`.
+
 ## Run on a phone
 
 Connect the computer and phone to the same Wi-Fi network, then run:
@@ -88,3 +113,4 @@ Open the **Network** address (`https://...:5173`) on your phone. The certificate
 - Low light or turning your head away can trigger a false alarm.
 - The camera and alarm may pause when the window is minimized, the phone is locked or you switch apps.
 - The mobile version does not track app usage and needs the computer's dev server running.
+- Study mode only warns, and Strict mode only minimizes windows. Neither blocks websites or closes programs, and both can be stopped by closing Flowfeather.
