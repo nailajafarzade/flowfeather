@@ -7,7 +7,7 @@
     "beforeDevCommand": "",
     "beforeBuildCommand": "",
     "devUrl": "http://localhost:5173",
-    "frontendDist": "../../flowfeather/dist"
+    "frontendDist": "../flowfeather/dist"
   },
   "app": {
     "windows": [

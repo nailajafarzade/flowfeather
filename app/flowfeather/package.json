@@ -12,6 +12,7 @@
     "@fontsource/ibm-plex-mono": "^5.2.5",
     "@fontsource/newsreader": "^5.2.5",
     "@fontsource/outfit": "^5.2.5",
+    "@tauri-apps/api": "^2.13.0",
     "@vladmandic/face-api": "^1.7.15",
     "lucide-react": "^0.510.0",
     "react": "^19.2.0",

@@ -35,7 +35,7 @@ fn is_allowed_origin(origin: &HeaderValue) -> bool {
         None => without_scheme,
     };
 
-    host == "localhost" || host == "127.0.0.1"
+    host == "localhost" || host == "127.0.0.1" || host == "tauri.localhost"
 }
 
 pub async fn run(pool: SqlitePool) {

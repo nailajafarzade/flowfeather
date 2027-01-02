@@ -1,6 +1,8 @@
 // Flowfeather masaüstü tətbiqinin giriş nöqtəsi.
 // Startup sırası: DB aç -> Backend API -> Focus Engine -> Event Aggregator -> Activity Tracker.
 
+#![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
+
 use sqlx::sqlite::{SqliteConnectOptions, SqliteJournalMode, SqlitePoolOptions, SqliteSynchronous};
 use tauri::Manager;
 
@@ -12,10 +14,21 @@ fn db_path() -> std::path::PathBuf {
     dir
 }
 
+#[tauri::command]
+fn active_window() -> Option<(String, String)> {
+    activity_tracker::active_window()
+}
+
+#[tauri::command]
+fn minimize_window(title: String) {
+    activity_tracker::minimize_window(&title);
+}
+
 fn main() {
     tracing_subscriber::fmt::init();
 
     tauri::Builder::default()
+        .invoke_handler(tauri::generate_handler![active_window, minimize_window])
         .setup(|app| {
             let app_handle = app.handle().clone();
 

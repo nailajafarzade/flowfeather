@@ -2,6 +2,7 @@ import { Navigate, Route, Routes } from "react-router-dom";
 import { FocusGuard } from "./components/FocusGuard";
 import { isMobile } from "./device";
 import { ThemeSwitch } from "./components/ThemeSwitch";
+import { StudyMode } from "./components/StudyMode";
 import { SiteHeader } from "./components/SiteHeader";
 import { RangePage } from "./pages/RangePage";
 import { TodayPage } from "./pages/TodayPage";
@@ -19,6 +20,7 @@ export function App() {
       )}
       <main className="mx-auto w-full max-w-3xl px-4 pt-6 pb-[calc(env(safe-area-inset-bottom)+2rem)]">
         <FocusGuard />
+        <StudyMode />
         {isMobile ? null : (
         <Routes>
           <Route path="/" element={<Navigate to="/today" replace />} />

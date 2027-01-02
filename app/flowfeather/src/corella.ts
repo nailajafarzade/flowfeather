@@ -48,7 +48,11 @@ function synthFlock() {
   timer = window.setInterval(burst, 350);
 }
 
-export function startFlock() {
+// The alarm plays while any source still asks for it.
+const sources = new Set<string>();
+
+export function startFlock(source = "guard") {
+  sources.add(source);
   if (playing) return;
   playing = true;
   recording = new Audio("/sounds/corella.mp3");
@@ -58,7 +62,9 @@ export function startFlock() {
   });
 }
 
-export function stopFlock() {
+export function stopFlock(source = "guard") {
+  sources.delete(source);
+  if (sources.size > 0) return;
   playing = false;
   recording?.pause();
   recording = null;
