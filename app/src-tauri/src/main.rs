@@ -1,6 +1,8 @@
 // Flowfeather masaüstü tətbiqinin giriş nöqtəsi.
 // Startup sırası: DB aç -> Backend API -> Focus Engine -> Event Aggregator -> Activity Tracker.
 
+#![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
+
 use sqlx::sqlite::{SqliteConnectOptions, SqliteJournalMode, SqlitePoolOptions, SqliteSynchronous};
 use tauri::Manager;
 
